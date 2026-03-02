@@ -4,7 +4,7 @@ Organizations Serializers
 
 from django.contrib.auth import get_user_model
 from rest_framework import serializers
-from .models import Organization, Practice
+from .models import Organization, Practice, PracticeProcedures,Procedure
 
 User = get_user_model()
 
@@ -43,8 +43,14 @@ class PracticeSerializers(serializers.ModelSerializer):
     """
     Practice Serializers
     """
-    organization = serializers.PrimaryKeyRelatedField(write_only = True,queryset = Organization.objects.all())
-    organization_name = serializers.CharField(source = 'organization.name',read_only = True)
+
+    organization = serializers.PrimaryKeyRelatedField(
+        write_only=True, queryset=Organization.objects.all()
+    )
+    organization_name = serializers.CharField(
+        source="organization.name", read_only=True
+    )
+
     class Meta:
         """
         Meta
@@ -56,7 +62,45 @@ class PracticeSerializers(serializers.ModelSerializer):
             "practice_name",
             "organization",
             "organization_name",
+            "procedure",
             "practice_email",
             "phone",
             "created_at",
         ]
+
+
+class ProcedureSerializer(serializers.ModelSerializer):
+    """
+    Procedure Serializer
+    """
+
+    class Meta:
+        """
+        Meta
+        """
+
+        model = Procedure
+        fields = ["id", "title"]
+
+
+class PracticeProceduresSerializers(serializers.ModelSerializer):
+    """
+    Practice Procedures Serializers
+    """
+
+    practice = PracticeSerializers(read_only=True)
+    practice_id = serializers.PrimaryKeyRelatedField(
+        write_only=True, queryset=Practice.objects.all(), source="practice"
+    )
+    procedure = ProcedureSerializer(read_only=True)
+    procedure_id = serializers.PrimaryKeyRelatedField(
+        write_only=True, queryset=Procedure.objects.all(), source="procedure"
+    )
+
+    class Meta:
+        """
+        Meta
+        """
+
+        model = PracticeProcedures
+        fields = ["id", "practice", "practice_id", "procedure","procedure_id", "price"]

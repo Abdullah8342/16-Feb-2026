@@ -22,4 +22,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/auth/',include('Account.urls')),
     path('api/',include('Organizations.urls')),
+    path('api/',include('Patient.urls')),
+    path('api/',include('Claim.urls')),
+    path('api/',include('Report.urls')),
 ] + debug_toolbar_urls()

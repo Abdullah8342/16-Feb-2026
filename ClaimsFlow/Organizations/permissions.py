@@ -5,6 +5,7 @@ Account Permissions
 from rest_framework import permissions
 from rest_framework import exceptions
 
+# REFACTOR: Shorten The Name Of Permission Class
 
 class IsAdminUserOrIsOrganizationAdminAndReadOnly(permissions.BasePermission):
     """
@@ -23,10 +24,10 @@ class IsAdminUserOrIsOrganizationAdminAndReadOnly(permissions.BasePermission):
             and request.user.roll == "OA"
             and request.method not in permissions.SAFE_METHODS
         ):
-            raise exceptions.PermissionDenied("You must be Admin for this operation")
+            raise exceptions.PermissionDenied("You must be Admin for this operation Safe Method")
         return True
 
-# REFACTOR: Later
+# REFACTOR: Later Remove Nested If
 
 class IsAdminUserOrIsOrganizationAdminOrReadOnly(permissions.BasePermission):
     """
@@ -44,3 +45,5 @@ class IsAdminUserOrIsOrganizationAdminOrReadOnly(permissions.BasePermission):
         ):
             raise exceptions.PermissionDenied("You must be Admin for this operation")
         return True
+
+# TODO: Also Add Is Owner For Delet

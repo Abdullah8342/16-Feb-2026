@@ -43,6 +43,9 @@ INSTALLED_APPS = [
     "debug_toolbar",
     "Account",
     "Organizations",
+    "Patient",
+    "Claim",
+    "Report",
 ]
 
 AUTH_USER_MODEL = "Account.User"
